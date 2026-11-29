@@ -1,0 +1,29 @@
+# Environments and secrets
+.venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Raw (possibly private) datasets: never committed. Only .gitkeep is tracked.
+data/raw/*
+!data/raw/.gitkeep
+
+# Derived outputs
+data/cleaned/*
+!data/cleaned/.gitkeep
+
+# Generated audit reports and run logs
+reports/*
+!reports/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

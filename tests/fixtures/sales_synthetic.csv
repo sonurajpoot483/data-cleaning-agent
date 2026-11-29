@@ -1,0 +1,12 @@
+customer_id,customer_name,age,city,sales,quantity
+1,  alice ,30,delhi,1000,2
+2,Bob,25,Mumbai,1200,3
+3,Carol,,Pune,900,1
+4,Dave,41,Delhi,,2
+5,,35,Mumbai,1100,4
+6,Erin,200,Delhi,1050,2
+7,Frank,28,,950,3
+8,Grace,33,Pune,50000,2
+9,Heidi,29,Delhi,1000,1
+2,Bob,25,Mumbai,1200,3
+,Ivan,40,Pune,1000,2

@@ -1,0 +1,62 @@
+# Default cleaning configuration. Validated by cleaning_agent.config.AppConfig;
+# unknown keys are rejected, so typos fail loudly.
+
+[paths]
+raw_dir = "data/raw"          # protected: the tool never writes here
+cleaned_dir = "data/cleaned"  # default output folder
+reports_dir = "reports"       # audit reports and run logs
+
+[logging]
+level = "INFO"
+
+[validation]
+required_columns = ["customer_id", "customer_name", "age", "city", "sales", "quantity"]
+strict = true  # fail the run (no output written) if cleaned data breaks a rule
+
+[validation.columns.customer_id]
+dtype = "int"
+min = 1
+
+[validation.columns.customer_name]
+dtype = "str"
+min_length = 1
+
+[validation.columns.age]
+dtype = "float"
+min = 0
+max = 120
+
+[validation.columns.city]
+dtype = "str"
+min_length = 1
+
+[validation.columns.sales]
+dtype = "float"
+min = 0
+
+[validation.columns.quantity]
+dtype = "int"
+min = 1
+
+[cleaning]
+enforce_ranges = true  # out-of-range values (see validation.columns) become missing, then imputed
+
+[cleaning.text]
+enabled = true
+case = "title"         # title | lower | upper | none
+
+[cleaning.duplicates]
+enabled = true
+keep = "first"
+
+[cleaning.missing]
+enabled = true
+key_columns = ["customer_id"]  # rows missing these are dropped, not imputed
+numeric_strategy = "median"    # median | mean
+categorical_fill = "Unknown"
+
+[cleaning.outliers]
+enabled = true
+columns = ["age", "sales", "quantity"]
+iqr_multiplier = 1.5
+action = "clip"        # clip | null | flag
